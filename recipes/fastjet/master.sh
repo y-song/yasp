@@ -68,6 +68,8 @@ cd {{srcdir}}
 git submodule init
 git submodule update
 # ./autogen.sh --prefix={{prefix}} ${cgal_opt} ${other_opts} 
+# fastjet>=3.5 ships README.md only; automake needs README (top-level autoreconf recurses into siscone)
+for d in . plugins/SISCone/siscone; do [ -e $d/README ] || ln -s README.md $d/README; done
 autoreconf --install --force
 cd plugins/SISCone/siscone; autoreconf --install; cd ../../..
 

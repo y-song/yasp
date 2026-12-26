@@ -13,6 +13,8 @@ echo Latest FastJet version: $version
 echo FastJet version to be installed: "{{version}}"
 git switch --detach fastjet-"{{version}}"
 git submodule update --init
+# fastjet>=3.5 ships README.md only; automake needs README (top-level autoreconf recurses into siscone)
+for d in . plugins/SISCone/siscone; do [ -e $d/README ] || ln -s README.md $d/README; done
 autoreconf --install
 cd plugins/SISCone/siscone; autoreconf --install; cd ../../..
 
